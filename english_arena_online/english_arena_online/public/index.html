@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Arena — Practice & Improve</title>
+<style>
+:root{--bg:#08090d;--panel:#111318;--panel2:#171a21;--line:#292e39;--blue:#285bd6;--cyan:#6e9cff;--muted:#969eae;--white:#f2f4f8;--good:#40d6a0;--bad:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#111b31 0,transparent 32%),var(--bg);color:var(--white);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+button,textarea,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1120px;margin:auto;padding:28px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:54px}.brand{font-weight:900;letter-spacing:2px;font-size:18px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:7px 12px}
+.hero{max-width:720px;margin-bottom:34px}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:12px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);max-width:570px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:linear-gradient(145deg,#171a21,#101216);border:1px solid var(--line);border-radius:17px;padding:12px;min-height:300px;display:flex;flex-direction:column;overflow:hidden}.card-photo{width:100%;height:112px;object-fit:cover;border-radius:11px;filter:saturate(.68) brightness(.78);margin-bottom:15px}.card h2,.card p,.card .btn{margin-left:7px;margin-right:7px}.card .btn{margin-bottom:7px}.icon{width:42px;height:42px;border-radius:12px;background:#202b40;color:#9ab9ff;display:grid;place-items:center;font-size:20px;margin-bottom:16px}.card h2{font-size:19px;margin:0 0 5px}.card p{color:var(--muted);font-size:13px;margin:0 0 18px}.btn{background:linear-gradient(110deg,#315fcb,#244a9d);color:white;padding:11px 17px;border-radius:10px;font-weight:700;box-shadow:0 7px 22px #1266c333}.btn:hover{filter:brightness(1.12)}.btn.secondary{background:#1b1e26;border:1px solid #343a48;box-shadow:none}.card .btn{margin-top:auto;align-self:flex-start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:var(--muted)}.pill{font-size:12px;color:#9dccff;background:#142d4d;padding:5px 10px;border-radius:99px}.progress{height:6px;background:#1a2b43;border-radius:9px;overflow:hidden;margin:18px 0}.progress div{height:100%;background:linear-gradient(90deg,#2675ff,#58c4ff);width:0;transition:.2s}
+.q{font-size:21px;font-weight:750;margin:18px 0}.passage{background:#151820;border:1px solid #303746;padding:18px;border-radius:13px;color:#c8d8ed;margin:16px 0;white-space:pre-line}.answers{display:grid;gap:10px}.answer{background:#171a21;border:1px solid #303642;color:var(--white);padding:13px 15px;text-align:left;border-radius:11px}.answer:hover{border-color:#4b9bff}.answer.selected{border-color:#668ee8;background:#202b40}.answer.correct{border-color:var(--good)}.answer.wrong{border-color:var(--bad)}.actions{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+textarea{width:100%;min-height:210px;resize:vertical;background:#0d0f14;border:1px solid #343a48;border-radius:12px;color:var(--white);padding:15px;outline:none}textarea:focus{border-color:#4a9cff}.feedback{border:1px solid var(--line);background:#15181f;border-radius:12px;padding:17px;margin-top:16px}.score{font-size:42px;font-weight:900;color:var(--cyan)}.stats{display:flex;gap:14px;flex-wrap:wrap}.stat{background:#101e31;padding:12px 16px;border-radius:12px;min-width:110px}.stat b{display:block;font-size:22px}.small{font-size:12px;color:var(--muted)}footer{margin-top:44px;color:#647993;text-align:center;font-size:12px}
+.scoreboard{margin-top:24px;background:#111318;border:1px solid var(--line);border-radius:18px;padding:22px}.scoreboard-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.scoreboard table{width:100%;border-collapse:collapse;font-size:13px}.scoreboard th,.scoreboard td{padding:11px 8px;border-bottom:1px solid #282d37;text-align:left}.scoreboard th{color:#8e98aa;font-weight:600}.scoreboard td:last-child,.scoreboard th:last-child{text-align:right}.scoreboard .empty{color:var(--muted);padding:15px 0}.hero{padding:30px 0 10px}.hero h1{letter-spacing:-2px}.hero em{color:#8baeff}.tag{background:#11151d}.pill{color:#b7cbff;background:#202a3d}.progress{background:#252a34}.progress div{background:linear-gradient(90deg,#315fcb,#8aaeff)}.stat{background:#1b1e26}.small{line-height:1.5}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:185px}header{margin-bottom:35px}.wrap{padding:20px 15px 45px}}
+
+.accountbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.account-name{font-size:13px;color:#cbd5e1;padding:8px 11px;border:1px solid var(--line);border-radius:10px}
+.authbox{margin:0 0 22px;padding:18px;background:#111318;border:1px solid var(--line);border-radius:16px}
+.authbox input{background:#090b10;border:1px solid #303744;color:#f2f4f8;border-radius:9px;padding:11px;width:100%;margin:6px 0 10px}
+.authgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap}
+.leaderboard-note{font-size:12px;color:var(--muted);margin-top:12px}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#25334c;border:1px solid #40506b;vertical-align:middle}
+.avatar.large{width:76px;height:76px}
+.player-cell{display:flex;align-items:center;gap:10px;min-width:150px}
+.profilebox{margin:0 0 22px;padding:18px;background:#111318;border:1px solid var(--line);border-radius:16px}
+.profilebox input{background:#090b10;border:1px solid #303744;color:#f2f4f8;border-radius:9px;padding:11px;width:100%;margin:6px 0 10px}
+.profile-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+@media(max-width:650px){.authgrid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.accountbar{justify-content:flex-start}}
+</style></head>
+<body><main class="wrap">
+<header><div class="brand">ENGLISH <span>ARENA</span></div><div class="accountbar"><span id="account-status" class="account-name">Guest mode</span><button class="btn secondary" id="auth-open" onclick="toggleAuth()">Sign in / Register</button><button class="btn secondary hidden" id="logout-btn" onclick="logout()">Log out</button></div></header>
+<section class="authbox hidden" id="authbox">
+ <div class="topline"><div><div class="eyebrow">YOUR ACCOUNT</div><h2 style="margin:4px 0">Join the global leaderboard</h2></div><button class="btn secondary" onclick="toggleAuth()">Close</button></div>
+ <p class="muted small">Choose a username and password. Your scores will be shared with other registered players.</p>
+ <div class="authgrid"><label>Username<input id="auth-username" autocomplete="username" minlength="3" maxlength="20" placeholder="e.g. EnglishFan"></label><label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label></div>
+ <div class="auth-actions"><button class="btn" onclick="authAction('register')">Create account</button><button class="btn secondary" onclick="authAction('login')">Sign in</button></div><p id="auth-message" class="small" aria-live="polite"></p>
+</section>
+<section class="profilebox hidden" id="profilebox">
+ <div class="topline"><div><div class="eyebrow">PLAYER PROFILE</div><h2 style="margin:4px 0">Your public profile</h2></div><button class="btn secondary" onclick="toggleProfile()">Close</button></div>
+ <form id="profile-form">
+  <div class="profile-row"><img id="profile-preview" class="avatar large" alt="Your avatar" src="/default-avatar.svg"><div style="flex:1;min-width:220px"><label>Display name<input id="display-name" name="displayName" maxlength="24" placeholder="Name shown on leaderboard"></label><label>Choose avatar<input id="avatar-file" name="avatar" type="file" accept="image/png,image/jpeg,image/webp"></label><p class="small">PNG, JPG or WebP · up to 2 MB.</p></div></div>
+  <button class="btn" type="submit">Save profile</button><p id="profile-message" class="small" aria-live="polite"></p>
+ </form>
+</section>
+<section class="hero"><div class="eyebrow">THE ENGLISH PRACTICE CLUB</div><h1>Train your skills.<br><em>Own your score.</em></h1><p>A focused English exam experience. Fresh questions, three skill areas and a personal scoreboard to track your progress.</p></section>
+<section id="home" class="grid">
+<article class="card"><img class="card-photo" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="Books and study notes"><div class="icon">▤</div><h2>Reading</h2><p>Read a passage and test your understanding.</p><button class="btn" onclick="startTest('reading')">Start reading →</button></article>
+<article class="card"><img class="card-photo" src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80" alt="Audio headphones"><div class="icon">♫</div><h2>Listening</h2><p>Listen carefully and answer each question.</p><button class="btn" onclick="startTest('listening')">Start listening →</button></article>
+<article class="card"><img class="card-photo" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80" alt="Writing in a notebook"><div class="icon">✎</div><h2>Writing</h2><p>Build an answer with clear ideas and good structure.</p><button class="btn" onclick="startTest('writing')">Start writing →</button></article>
+<article class="card"><img class="card-photo" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Digital study workspace"><div class="icon">✦</div><h2>Full English Exam</h2><p>Reading /20 · Listening /20 · Writing /20.</p><button class="btn" onclick="startTest('full')">Start full exam →</button></article>
+</section>
+<section class="scoreboard" id="scoreboard"><div class="scoreboard-head"><div><div class="eyebrow">YOUR PROGRESS</div><h2 style="margin:4px 0 0">Scoreboard</h2></div><button class="btn secondary" onclick="loadLeaderboard()">Refresh ↻</button></div><div id="scoreboard-content"></div><p class="leaderboard-note">Global leaderboard · Best full-exam score per player. Sign in to appear here.</p></section>
+<section id="test" class="panel hidden">
+<div class="topline"><div><span class="pill" id="kind">READING</span><span class="muted" id="counter" style="margin-left:10px"></span></div><button class="btn secondary" onclick="goHome()">✕ Exit</button></div>
+<div class="progress"><div id="bar"></div></div>
+<div id="testbody"></div>
+<div class="actions" id="testactions"><button class="btn secondary" onclick="goHome()">Back</button><button class="btn" id="next" onclick="nextStep()">Next question →</button></div>
+</section>
+<section id="result" class="panel hidden"></section>
+<footer>ENGLISH ARENA · Keep learning, one test at a time.</footer>
+</main>
+<script>
+const bank={
+reading:[
+{p:"Maya used to spend most of her afternoons indoors. One day, her teacher invited the class to join a community garden project. Maya decided to try it. At first, she found the work difficult, but she soon learned how to plant seeds and care for vegetables. After several weeks, the garden was full of fresh food. The students donated some vegetables to a local food centre. Maya discovered that small actions can make a big difference.",q:[["Why did Maya join the garden project?",["Her teacher invited the class","She wanted to become a farmer","Her family moved house"],0],["What did the students do with some vegetables?",["Sold them online","Donated them","Took them on holiday"],1],["What is the main message of the passage?",["Gardening is always easy","Small actions can help others","School should finish earlier"],1]]},
+{p:"Last summer, Adam travelled with his family to a small coastal town. They rented bicycles and explored the quiet streets. Every morning, they visited the harbour to watch the fishing boats return. Adam enjoyed trying local food, especially grilled fish. On the final day, the family cleaned a section of the beach before going home. Adam promised to visit again next year.",q:[["How did the family explore the town?",["By bicycle","By train","By boat"],0],["What did Adam enjoy eating?",["Pizza","Grilled fish","Ice cream"],1],["What did the family do on the final day?",["Went shopping","Cleaned part of the beach","Visited a museum"],1]]},
+{p:"Many people think that learning a language requires studying for hours every day. However, short and regular practice can also be effective. Reading a page, listening to a short podcast, or learning five new words each day can build confidence over time. The most important thing is to practise consistently and use new language in real situations.",q:[["What does the passage recommend?",["Only studying at weekends","Short, regular practice","Memorising a dictionary"],1],["Which activity is mentioned?",["Listening to a podcast","Watching every film twice","Writing a novel"],0],["What is most important?",["Consistency","Expensive books","Perfect pronunciation"],0]]}
+],
+listening:[
+{p:"Hello, everyone. This is a reminder about our school science fair. The event will take place on Thursday in the main hall. It starts at nine thirty in the morning. Students should bring their project models before nine o'clock. Visitors are welcome, and the school café will be open during the event.",q:[["When is the science fair?",["Wednesday","Thursday","Friday"],1],["Where will it take place?",["The library","The sports field","The main hall"],2],["When should students bring their models?",["Before 9:00","At 9:30","After lunch"],0]]},
+{p:"Good morning! The weather today will be sunny and warm, with temperatures reaching twenty-six degrees. There may be some clouds in the afternoon, but no rain is expected. If you are going outside, remember to take water with you. Tomorrow will be cooler and windy.",q:[["What will the weather be like today?",["Cold and rainy","Sunny and warm","Snowy"],1],["What is the expected highest temperature?",["16 degrees","20 degrees","26 degrees"],2],["What should people take outside?",["An umbrella","Water","A jacket"],1]]},
+{p:"Welcome to the city library. The library opens at eight in the morning from Sunday to Thursday. On Saturdays, it opens at ten. The computer room is on the second floor, next to the study area. Please return borrowed books within two weeks.",q:[["When does the library open on Saturdays?",["8 a.m.","9 a.m.","10 a.m."],2],["Where is the computer room?",["Second floor","Ground floor","Outside"],0],["When should books be returned?",["Within two weeks","Within a month","The next day"],0]]}
+],
+writing:[
+["Some people believe that students should play sports at school. Do you agree or disagree? Give reasons and examples.","Describe a place you would like to visit and explain why.","Write about a useful skill you learned and how it helps you in daily life.","Is it better to study alone or with friends? Explain your opinion.","Describe a memorable day in your life."]
+]};
+let mode="",currentSection="",items=[],index=0,chosen={},writingTopic="",listeningStarted=false,fullSections=[],fullSectionIndex=0,fullObjective=0,fullQuestionCount=0,fullSectionScores=[];
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startTest(type){mode=type;currentSection=type;index=0;chosen={};listeningStarted=false;$("home").classList.add("hidden");$("result").classList.add("hidden");$("test").classList.remove("hidden");
+if(type==="full"){fullSections=["reading","listening","writing"];fullSectionIndex=0;fullObjective=0;fullQuestionCount=0;fullSectionScores=[];startFullSection();return}
+$("kind").textContent=type.toUpperCase();if(type==="writing"){writingTopic=shuffle(bank.writing)[0];renderWriting()}else{items=shuffle(bank[type]).slice(0,1)[0];items={...items,q:shuffle(items.q)};renderQuestion()}}
+function startFullSection(){let section=fullSections[fullSectionIndex];currentSection=section;index=0;chosen={};$("kind").textContent="FULL EXAM · "+section.toUpperCase();if(section==="writing"){writingTopic=shuffle(bank.writing)[0];renderWriting()}else{items=shuffle(bank[section])[0];items={...items,q:shuffle(items.q)};renderQuestion()}}
+function renderQuestion(){let q=items.q[index];$("counter").textContent=`Question ${index+1} of ${items.q.length}`;$("bar").style.width=((index)/items.q.length*100)+"%";
+let passage=currentSection==="reading"?`<div class="passage">${items.p}</div>`:"";
+let listen=currentSection==="listening"?`<div class="passage">🎧 Listening passage<br><span class="small">Listen as many times as you need.</span><br><button class="btn" style="margin-top:12px" onclick="playAudio()">▶ Play audio</button> <button class="btn secondary" style="margin-top:12px" onclick="stopAudio()">Stop</button></div>`:"";
+$("testbody").innerHTML=`${passage}${listen}<div class="q">${q[0]}</div><div class="answers">${q[1].map((a,i)=>`<button class="answer ${chosen[index]===i?'selected':''}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div>`;
+$("next").textContent=index===items.q.length-1?"Finish test ✓":"Next question →"}
+function choose(i){chosen[index]=i;renderQuestion()}
+function playAudio(){if(!('speechSynthesis'in window)){alert("Speech playback is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(items.p);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u)}
+function stopAudio(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function nextStep(){if(chosen[index]===undefined){alert("Please choose an answer first.");return}if(index<items.q.length-1){index++;renderQuestion()}else if(mode==="full"){let sectionScore=items.q.reduce((s,q,i)=>s+(chosen[i]===q[2]?1:0),0);fullObjective+=sectionScore;fullQuestionCount+=items.q.length;fullSectionScores.push({name:fullSections[fullSectionIndex],score:sectionScore,total:items.q.length});fullSectionIndex++;if(fullSectionIndex<fullSections.length)startFullSection();else finishFullObjective()}else finishQuiz()}
+function finishFullObjective(){stopAudio();writingTopic=shuffle(bank.writing)[0];renderWriting()}
+function finishQuiz(){stopAudio();let score=items.q.reduce((s,q,i)=>s+(chosen[i]===q[2]?1:0),0);saveScore(mode,Math.round(score/items.q.length*20),20);$("test").classList.add("hidden");$("result").classList.remove("hidden");$("result").innerHTML=`<div class="eyebrow">TEST COMPLETED</div><h2>Your result</h2><div class="score">${Math.round(score/items.q.length*100)}%</div><p class="muted">${score} correct out of ${items.q.length} questions</p><div class="feedback">${items.q.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b><br><span style="color:${chosen[i]===q[2]?'var(--good)':'var(--bad)'}">Your answer: ${q[1][chosen[i]]}</span><br><span class="muted">Correct answer: ${q[1][q[2]]}</span></p>`).join("")}</div><div class="actions"><button class="btn secondary" onclick="goHome()">Home</button><button class="btn" onclick="startTest('${mode}')">New random test ↻</button></div>`}
+function renderWriting(){$("counter").textContent="Writing task";$("bar").style.width="0%";$("testbody").innerHTML=`<div class="q">Your writing topic</div><div class="passage">${writingTopic}</div><p class="muted">Write around 100–150 words. Try to use clear sentences, varied vocabulary and correct grammar.</p><textarea id="essay" placeholder="Start writing here..."></textarea><p class="small" id="wordcount">0 words</p><div class="feedback"><b>Correction note</b><p class="small">This demo gives a basic writing checklist locally. For genuine AI feedback, connect a secure AI backend endpoint (never put a private API key in this page).</p></div>`;$("testactions").innerHTML=`<button class="btn secondary" onclick="goHome()">Back</button><button class="btn" onclick="gradeWriting()">Check my writing →</button>`;let t=$("essay");t.addEventListener("input",()=>{$("wordcount").textContent=t.value.trim()?t.value.trim().split(/\s+/).length+" words":"0 words"})}
+async function gradeWriting(){let essay=$("essay").value.trim();if(essay.split(/\s+/).filter(Boolean).length<20){alert("Please write at least 20 words before checking.");return}
+const words=essay.split(/\s+/).filter(Boolean).length;const sentences=(essay.match(/[.!?]/g)||[]).length;const connectors=(essay.match(/\b(and|but|because|although|however|therefore)\b/gi)||[]).length;
+if(mode==="full"){
+stopAudio();
+let writingScore=Math.min(20,Math.round(Math.min(words,150)/150*7+Math.min(sentences,7)/7*5+Math.min(connectors,4)/4*4+((essay[0]===essay[0].toUpperCase()&&/[.!?]$/.test(essay))?4:2)));
+let readingMark=Math.round(fullSectionScores[0].score/fullSectionScores[0].total*20);
+let listeningMark=Math.round(fullSectionScores[1].score/fullSectionScores[1].total*20);
+let totalMark=readingMark+listeningMark+writingScore;
+saveScore("Full exam",totalMark,60,{reading:readingMark,listening:listeningMark,writing:writingScore});
+$("test").classList.add("hidden");$("result").classList.remove("hidden");
+$("result").innerHTML=`<div class="eyebrow">FULL ENGLISH EXAM · COMPLETED</div><h2>Your overall result</h2><div class="score">${totalMark} <span style="font-size:22px;color:var(--muted)">/ 60</span></div><p class="muted">Your exam is divided equally into three sections.</p><div class="stats"><div class="stat"><b>${readingMark}/20</b><span class="small">Reading</span></div><div class="stat"><b>${listeningMark}/20</b><span class="small">Listening</span></div><div class="stat"><b>${writingScore}/20</b><span class="small">Writing</span></div></div><div class="feedback"><b>Section breakdown</b><p>Reading: ${fullSectionScores[0].score} correct out of ${fullSectionScores[0].total} questions → ${readingMark}/20</p><p>Listening: ${fullSectionScores[1].score} correct out of ${fullSectionScores[1].total} questions → ${listeningMark}/20</p><p>Writing: ${writingScore}/20 · ${words} words, ${sentences} sentences, ${connectors} linking words.</p><p class="small">Writing mark is an automated estimate based on length and structure, not AI grammar correction. A secure AI backend is needed for genuine AI feedback.</p></div><div class="actions"><button class="btn secondary" onclick="goHome()">Home</button><button class="btn" onclick="startTest('full')">New random full exam ↻</button></div>`;return
+}
+const result=$("result");$("test").classList.add("hidden");result.classList.remove("hidden");result.innerHTML=`<div class="eyebrow">WRITING REVIEW</div><h2>Your writing</h2><p class="muted">Basic automated checklist — not an AI assessment.</p><div class="stats"><div class="stat"><b>${words}</b><span class="small">Words</span></div><div class="stat"><b>${sentences}</b><span class="small">Sentences</span></div><div class="stat"><b>${connectors}</b><span class="small">Connectors</span></div></div><div class="feedback"><b>Suggestions</b><ul><li>Check that every sentence starts with a capital letter.</li><li>Check punctuation at the end of each sentence.</li><li>Use linking words to connect your ideas.</li><li>Review verb tenses and subject–verb agreement.</li></ul><p class="small">To enable true AI correction with a score, grammar explanations and a rewritten version, a secure server connection to an AI model must be configured.</p></div><div class="actions"><button class="btn secondary" onclick="goHome()">Home</button><button class="btn" onclick="startTest('writing')">New random topic ↻</button></div>`}
+
+let currentUser=null;
+async function api(path,options={}) {
+ const response=await fetch('/api'+path,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});
+ const data=await response.json().catch(()=>({error:'Unexpected server response'}));
+ if(!response.ok) throw new Error(data.error||'Request failed');
+ return data;
+}
+function toggleAuth(){ $('authbox').classList.toggle('hidden'); }
+function setUser(user){
+ currentUser=user;
+ $('account-status').textContent=user?(user.displayName||user.username):'Guest mode';
+ $('auth-open').classList.toggle('hidden',!!user);
+ $('profile-open').classList.toggle('hidden',!user);
+ $('logout-btn').classList.toggle('hidden',!user);
+ if(user){$('display-name').value=user.displayName||user.username;$('profile-preview').src=user.avatarUrl||'/default-avatar.svg';}
+} 
+function toggleProfile(){$('profilebox').classList.toggle('hidden');}
+$('avatar-file').addEventListener('change',()=>{const f=$('avatar-file').files[0];if(f){$('profile-preview').src=URL.createObjectURL(f);}});
+$('profile-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(!currentUser)return;
+ const fd=new FormData();fd.append('displayName',$('display-name').value.trim());
+ const f=$('avatar-file').files[0];if(f)fd.append('avatar',f);
+ $('profile-message').textContent='Saving…';
+ try{const r=await fetch('/api/profile',{method:'POST',credentials:'same-origin',body:fd});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not save profile');setUser(d.user);$('profile-message').textContent='Profile updated.';$('avatar-file').value='';await loadLeaderboard();}
+ catch(err){$('profile-message').textContent=err.message;}
+});
+async function authAction(action){
+ const username=$('auth-username').value.trim(),password=$('auth-password').value;
+ $('auth-message').textContent='Please wait…';
+ try{
+  const data=await api('/auth/'+action,{method:'POST',body:JSON.stringify({username,password})});
+  setUser(data.user);$('auth-message').textContent=action==='register'?'Account created successfully.':'Welcome back!';
+  $('auth-password').value='';await loadLeaderboard();
+ }catch(e){$('auth-message').textContent=e.message;}
+}
+async function logout(){
+ try{await api('/auth/logout',{method:'POST',body:'{}'});setUser(null);await loadLeaderboard();}
+ catch(e){alert(e.message);}
+}
+async function saveScore(type,score,total,parts){
+ if(!currentUser){alert('Sign in or create an account to save your score to the global leaderboard.');toggleAuth();return;}
+ try{await api('/scores',{method:'POST',body:JSON.stringify({type,score,total,parts:parts||null})});await loadLeaderboard();}
+ catch(e){alert('Your score could not be saved: '+e.message);}
+}
+async function loadLeaderboard(){
+ let el=$('scoreboard-content');if(!el)return;
+ el.innerHTML='<div class="empty">Loading global leaderboard…</div>';
+ try{
+  const data=await api('/leaderboard');
+  if(!data.entries.length){el.innerHTML='<div class="empty">No full-exam scores yet. Be the first to complete an exam!</div>';return;}
+  el.innerHTML='<table><thead><tr><th>Rank</th><th>Player</th><th>Reading</th><th>Listening</th><th>Writing</th><th>Total</th></tr></thead><tbody>'+
+  data.entries.map(x=>`<tr><td>${x.rank<=3?['🥇','🥈','🥉'][x.rank-1]:'#'+x.rank}</td><td><div class="player-cell"><img class="avatar" src="${escapeHtml(x.avatarUrl||'/default-avatar.svg')}" alt=""><b>${escapeHtml(x.displayName||x.username)}</b></div></td><td>${x.reading??'—'}/20</td><td>${x.listening??'—'}/20</td><td>${x.writing??'—'}/20</td><td><b>${x.score}/60</b></td></tr>`).join('')+
+  '</tbody></table><p class="small">Showing the top '+data.entries.length+' players by their best full-exam score.</p>';
+ }catch(e){el.innerHTML='<div class="empty">Global scoreboard is unavailable. Start the website server and try again.</div>';}
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function initAccount(){
+ try{const data=await api('/auth/me');setUser(data.user||null);}catch(e){setUser(null);}
+ await loadLeaderboard();
+}
+function goHome(){stopAudio();$("test").classList.add("hidden");$("result").classList.add("hidden");$("home").classList.remove("hidden");$("testactions").innerHTML=`<button class="btn secondary" onclick="goHome()">Back</button><button class="btn" id="next" onclick="nextStep()">Next question →</button>`}
+initAccount();
+</script></body></html>
